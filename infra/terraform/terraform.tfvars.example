@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (gitignored) and fill in your GCP project details.
+# NEVER put API keys or passwords in this file; populate Secret Manager out-of-band.
+
+project_id              = "your-gcp-project-id"
+region                  = "us-central1"
+environment             = "staging"
+container_image         = "us-central1-docker.pkg.dev/your-gcp-project-id/trailforge-staging/offroad-planner:latest"
+cloud_sql_tier          = "db-f1-micro"
+enable_cloud_dlp        = true
+model_armor_template_id = ""

@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "offroad-planner"
+version = "1.0.0"
+description = "TrailForge: Production-grade multi-agent 4WD & Overlanding Trip Planner built with Google ADK"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "TrailForge Contributors" }
+]
+keywords = ["google-adk", "multi-agent", "agentops", "overlanding", "4wd", "opentelemetry", "vertex-ai"]
+
+dependencies = [
+    "google-adk>=1.16.0",
+    "google-genai>=1.36.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "structlog>=24.4.0",
+    "opentelemetry-api>=1.29.0",
+    "opentelemetry-sdk>=1.29.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.29.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "aiosqlite>=0.20.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "asyncpg>=0.30.0",
+    "google-cloud-secret-manager>=2.22.0",
+    "google-cloud-dlp>=3.26.0",
+    "google-cloud-firestore>=2.19.0",
+    "google-cloud-discoveryengine>=0.13.0",
+    "google-cloud-logging>=3.11.0",
+    "opentelemetry-exporter-gcp-trace>=1.8.0",
+    "vertexai>=1.71.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+]
+
+[project.scripts]
+offroad-planner = "offroad_planner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["offroad_planner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-v --tb=short"
+markers = [
+    "live_eval: marks tests requiring live Gemini/Vertex AI credentials (deselect with '-m \"not live_eval\"')",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "T20"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"offroad_planner/cli.py" = ["T201"]
+"tests/**" = ["T201"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
